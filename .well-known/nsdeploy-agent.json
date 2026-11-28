@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pricing_beacon",
+  "front_man": "pricing_librarian",
+  "available": false,
+  "reason": "This is a static bundle; the live public read-only MCP 2025-06-18 endpoint is hosted on Origin 3 at https://pricing-beacon-mcp.vercel.app/mcp."
+}

@@ -1,0 +1,191 @@
+{
+  "catalogName": "Pricing Beacon Verified Rate Cards",
+  "catalogVersion": "2026.11.28",
+  "effectiveDate": "2026-11-28",
+  "currency": "USD",
+  "disclaimer": "Estimates use standard published list prices (US primary regions) as of 2026-11-28. Verify enterprise discounts or regional rates at the official source URL before committing.",
+  "catalogSha256": "94132c5747ccbca5e2f357d1d1240f9292eee9f8c2efeb933a29a48eef361d6d",
+  "providerCount": 8,
+  "cards": [
+    {
+      "id": "cloudflare_workers",
+      "name": "Cloudflare Workers (Standard Paid / Free)",
+      "category": "compute",
+      "vendor": "Cloudflare",
+      "regionNote": "Global edge network (no regional surcharge, zero egress fees)",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "billingModel": "Active CPU time only (I/O wait is not billed) + requests; $0 bandwidth egress",
+      "freeTier": {
+        "monthlyRequestsApprox": 3000000,
+        "dailyRequestsCap": 100000,
+        "maxCpuMsPerRequest": 10
+      },
+      "paidPlan": {
+        "baseMonthlyUsd": 5,
+        "includedRequests": 10000000,
+        "includedCpuMs": 30000000,
+        "overagePerMillionRequestsUsd": 0.3,
+        "overagePerMillionCpuMsUsd": 0.02,
+        "egressPerGbUsd": 0
+      },
+      "notes": [
+        "Free plan allows 100,000 requests/day with a 10ms CPU limit per invocation.",
+        "Paid plan ($5/mo) includes 10M requests and 30M CPU-ms; wall-clock I/O wait is free.",
+        "Zero data egress charges for standard Workers responses."
+      ],
+      "sha256": "561a0ecac2db879af14450f41307b1ef1f8dd9a75080c8bf5b0da3f6e4a2d375"
+    },
+    {
+      "id": "aws_lambda",
+      "name": "AWS Lambda (Arm64 Graviton)",
+      "category": "compute",
+      "vendor": "Amazon Web Services",
+      "regionNote": "US East (N. Virginia, us-east-1)",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://aws.amazon.com/lambda/pricing/",
+      "billingModel": "Wall-clock duration (GB-seconds) + requests + AWS internet egress",
+      "freeTier": {
+        "monthlyRequests": 1000000,
+        "monthlyGbSeconds": 400000,
+        "monthlyEgressGb": 100
+      },
+      "paidPlan": {
+        "baseMonthlyUsd": 0,
+        "perMillionRequestsUsd": 0.2,
+        "perGbSecondArm64Usd": 0.0000133334,
+        "perGbSecondX86Usd": 0.0000166667,
+        "egressPerGbUsd": 0.09
+      },
+      "notes": [
+        "Permanent monthly free tier: 1M requests and 400,000 GB-seconds.",
+        "Billed on total wall-clock execution duration (including I/O wait) x allocated memory.",
+        "Standard internet data transfer out is $0.09/GB beyond AWS's 100 GB monthly free tier."
+      ],
+      "sha256": "48f193818b165eb3aa569aedfbb59cc3ed2a3480c72ec6c04a949ab0c3ae239f"
+    },
+    {
+      "id": "vercel_pro",
+      "name": "Vercel Pro (Fluid Compute)",
+      "category": "compute",
+      "vendor": "Vercel",
+      "regionNote": "US East (iad1) Fluid Compute standard rates",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://vercel.com/pricing",
+      "billingModel": "$20/seat base (includes $20 usage credit) + active CPU + provisioned memory + invocations + Fast Data Transfer",
+      "freeTier": {
+        "includedUsageCreditUsd": 20,
+        "includedBandwidthGb": 1000
+      },
+      "paidPlan": {
+        "baseMonthlyPerSeatUsd": 20,
+        "includedUsageCreditUsd": 20,
+        "perMillionInvocationsUsd": 0.6,
+        "perActiveCpuHourUsd": 0.128,
+        "perProvisionedGbHourUsd": 0.0106,
+        "includedBandwidthGb": 1000,
+        "overageBandwidthPerGbUsd": 0.15
+      },
+      "notes": [
+        "Pro plan is $20/mo per deploying seat and includes $20/mo of usage credit + 1 TB Fast Data Transfer.",
+        "Fluid Compute pauses active CPU billing during I/O wait while billing provisioned memory for instance lifetime."
+      ],
+      "sha256": "53414f41600749d5d874ad3f1cb88556bf696f176d07936fce6ca524d9dc33e9"
+    },
+    {
+      "id": "openai_gpt4o_mini",
+      "name": "OpenAI GPT-4o-mini",
+      "category": "llm",
+      "vendor": "OpenAI",
+      "regionNote": "Standard API tier",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://openai.com/api/pricing/",
+      "billingModel": "Per 1M input/output tokens (with prompt caching discount)",
+      "pricingPerMillionTokens": {
+        "inputUsd": 0.15,
+        "cachedInputUsd": 0.075,
+        "outputUsd": 0.6
+      },
+      "notes": [
+        "Low-cost general-purpose model with reliable function/tool calling."
+      ],
+      "sha256": "e8c446b7599c4f0a0d271415b978570941043b8df8f033b201e0b09ea6bb1721"
+    },
+    {
+      "id": "anthropic_claude_haiku",
+      "name": "Anthropic Claude Haiku 5.5",
+      "category": "llm",
+      "vendor": "Anthropic",
+      "regionNote": "Standard API tier",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://www.anthropic.com/pricing",
+      "billingModel": "Per 1M input/output tokens",
+      "pricingPerMillionTokens": {
+        "inputUsd": 0.1,
+        "cachedInputUsd": 0.01,
+        "outputUsd": 0.5
+      },
+      "notes": [
+        "Fastest low-cost Claude tier for high-volume classification and tool routing."
+      ],
+      "sha256": "a4e4a5f29cf9df9811646070859bd38fdaf608f67df5c1f4c26e04f904640d4e"
+    },
+    {
+      "id": "google_gemini_flash_lite",
+      "name": "Google Gemini Flash-Lite",
+      "category": "llm",
+      "vendor": "Google",
+      "regionNote": "Gemini Developer API paid tier",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "billingModel": "Per 1M input/output tokens",
+      "pricingPerMillionTokens": {
+        "inputUsd": 0.3,
+        "cachedInputUsd": 0.03,
+        "outputUsd": 2.5
+      },
+      "notes": [
+        "Lightweight Gemini Flash-Lite tier optimized for latency and high throughput."
+      ],
+      "sha256": "0ac1f23634ea1084cef9c5152c0a2861e8ee7d22a310ac09134c0224a38751fd"
+    },
+    {
+      "id": "google_gemini_flash",
+      "name": "Google Gemini Flash (3.8 / 3.6)",
+      "category": "llm",
+      "vendor": "Google",
+      "regionNote": "Gemini Developer API paid tier",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "billingModel": "Per 1M input/output tokens (includes thinking tokens where applicable)",
+      "pricingPerMillionTokens": {
+        "inputUsd": 0.75,
+        "cachedInputUsd": 0.075,
+        "outputUsd": 3.75
+      },
+      "notes": [
+        "Balanced reasoning + tool calling Flash tier with 90% prompt cache discount."
+      ],
+      "sha256": "5e9b7fc7c81a697c6e50eb8e192a80aa85827ceeddf870fc255e42baefad8b79"
+    },
+    {
+      "id": "anthropic_claude_sonnet",
+      "name": "Anthropic Claude Sonnet 5.5",
+      "category": "llm",
+      "vendor": "Anthropic",
+      "regionNote": "Standard API tier",
+      "effectiveDate": "2026-11-28",
+      "sourceUrl": "https://www.anthropic.com/pricing",
+      "billingModel": "Per 1M input/output tokens (with prompt caching discount)",
+      "pricingPerMillionTokens": {
+        "inputUsd": 2,
+        "cachedInputUsd": 0.1,
+        "outputUsd": 10
+      },
+      "notes": [
+        "Frontier coding and agentic orchestration model."
+      ],
+      "sha256": "349e8209b048d855218cf53f98e4c22adc862e34b7cb64ea3a447c298cc77928"
+    }
+  ]
+}

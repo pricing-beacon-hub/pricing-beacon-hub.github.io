@@ -1,0 +1,23 @@
+{
+  "name": "Pricing Beacon",
+  "description": "Public, SHA-256 verifiable Cloud compute and LLM API rate-card registry conforming to Worldwide Agentic Web MVP Profile 0.3.",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "list_providers",
+      "name": "List Verified Cloud & AI Providers",
+      "description": "Returns all verified compute and LLM providers with official source URLs and SHA-256 hashes."
+    },
+    {
+      "id": "quote_provider_workload",
+      "name": "Quote Workload Monthly Cost",
+      "description": "Deterministically estimates and ranks monthly USD costs across compute and LLM providers."
+    }
+  ]
+}

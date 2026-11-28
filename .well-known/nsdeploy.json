@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pricing_beacon",
+      "front_man": "pricing_librarian",
+      "aliases": [
+        "pricing_beacon",
+        "pricing_librarian"
+      ],
+      "url": "pricing_beacon"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

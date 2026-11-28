@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Beacon — Public Cloud &amp; Live AI Rate Authority</title>
+  <meta name="description" content="Public SHA-256 verifiable Cloud compute and live OpenRouter AI model rate registry conforming to Open Agentic Web MVP Profile 0.3." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/beacon-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">PB</span>
+        <div>
+          <h1 class="brand-title">Pricing Beacon</h1>
+          <p class="brand-sub">Independent Public Cloud &amp; Live AI Rate Authority (Origin 2)</p>
+        </div>
+      </div>
+      <div class="status-strip">
+        <span class="chip chip-live" id="live-feed-badge">Syncing live feed…</span>
+        <span class="chip">v<span id="catalog-version">2026.11.28</span></span>
+        <span class="chip chip-mono" title="SHA-256 baseline catalog digest">sha256:<code id="catalog-sha">…</code></span>
+        <a class="nav-ext" href="https://lenhihaoseo.github.io/spendlens-desk/" target="_blank" rel="noopener">SpendLens Desk ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main-flow">
+    <!-- PRIMARY SECTION 1: Live 370+ AI Model Search right at the top -->
+    <section class="block" aria-labelledby="live-search-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="live-search-heading">Live Market AI Model Pricing</h2>
+          <p class="meta-note">Real-time OpenRouter tool-calling prices per 1M tokens · No API key required.</p>
+        </div>
+      </div>
+      <form id="live-search-form" class="search-bar">
+        <input id="live-search-query" type="text" placeholder="Filter vendor or model (claude, gemini, deepseek, qwen, gpt)…" value="" aria-label="Search model or vendor" />
+        <input id="live-search-max-out" type="number" min="0" step="0.5" placeholder="Max Out $/1M" value="" aria-label="Max output USD per 1M tokens" />
+        <button type="submit" id="btn-live-search" class="btn btn-solid">Search Live Models</button>
+        <button type="button" id="btn-live-cheapest" class="btn btn-line">Cheapest Paid</button>
+      </form>
+      <div id="live-search-results" class="quote-results" aria-live="polite"></div>
+    </section>
+
+    <!-- PRIMARY SECTION 2: Signed Cloud & Baseline Rate Cards -->
+    <section class="block" aria-labelledby="registry-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="registry-heading">SHA-256 Verified Baseline Rate Cards</h2>
+          <p class="meta-note">Official vendor links &amp; deterministic digests published in <a href="./public-catalog.json">public-catalog.json</a>.</p>
+        </div>
+        <div class="seg-group" role="group" aria-label="Filter rate cards by category">
+          <button type="button" class="filter-btn active" data-category="all" id="filter-all">All (8)</button>
+          <button type="button" class="filter-btn" data-category="compute" id="filter-compute">Compute (3)</button>
+          <button type="button" class="filter-btn" data-category="llm" id="filter-llm">LLM (5)</button>
+        </div>
+      </div>
+      <div id="rate-card-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- CORE AGENTIC SECTION: Assistant -->
+    <section id="assistant" class="block" aria-labelledby="assistant-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="assistant-heading">Ask Pricing Beacon</h2>
+          <p class="meta-note">Query live AI models, verify Cloud rate cards, cross-check via Origin 3 MCP, or lock a SHA-256 snapshot.</p>
+        </div>
+      </div>
+      <p id="assistant-status" class="status-line" role="status">Connecting the assistant… You can search &amp; quote above directly without an API key.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p class="assistant-note">Privacy: Chat messages and public rate data go only to the LLM provider chosen in settings. No personal data or private budgets are stored here.</p>
+    </section>
+
+    <!-- SECONDARY SECTIONS AT THE BOTTOM: Sandbox & Developer Integration -->
+    <section class="block secondary-block" aria-labelledby="estimator-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="estimator-heading">Workload Quote Sandbox</h2>
+          <p class="meta-note">Run the exact deterministic quote engine shared with peer agents over our read-only bridge.</p>
+        </div>
+        <span class="chip chip-mono">State <strong id="state-version">v0</strong></span>
+      </div>
+
+      <form id="quote-form" class="quote-grid">
+        <label><span>Requests / mo</span><input id="input-requests" name="monthlyRequests" type="number" min="0" step="100000" value="15000000" /></label>
+        <label><span>CPU (ms)</span><input id="input-cpu-ms" name="avgCpuMs" type="number" min="0.1" step="0.5" value="8" /></label>
+        <label><span>Wall (ms)</span><input id="input-wall-ms" name="avgWallMs" type="number" min="1" step="10" value="180" /></label>
+        <label><span>RAM (MB)</span><input id="input-memory-mb" name="memoryMb" type="number" min="128" max="10240" step="128" value="256" /></label>
+        <label><span>Egress (GB)</span><input id="input-egress-gb" name="monthlyEgressGb" type="number" min="0" step="10" value="250" /></label>
+        <label><span>In Tok (M)</span><input id="input-input-tokens" name="monthlyInputTokensM" type="number" min="0" step="1" value="30" /></label>
+        <label><span>Out Tok (M)</span><input id="input-output-tokens" name="monthlyOutputTokensM" type="number" min="0" step="1" value="10" /></label>
+        <label><span>Cache (0–1)</span><input id="input-cache-ratio" name="cacheHitRatio" type="number" min="0" max="1" step="0.05" value="0.25" /></label>
+        <div class="quote-actions">
+          <button type="submit" id="btn-run-quote" class="btn btn-solid">Calculate Verified Quotes</button>
+          <button type="button" id="btn-export-snapshot" class="btn btn-line">Lock SHA-256 Snapshot</button>
+        </div>
+      </form>
+
+      <div id="quote-results" class="quote-results" aria-live="polite"></div>
+      <div id="snapshot-receipt" class="receipt-box" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="block secondary-block" aria-labelledby="interop-heading">
+      <div class="block-head">
+        <div>
+          <h2 id="interop-heading">Connect Any Open Agentic Website or MCP Client</h2>
+          <p class="meta-note">Open infrastructure: 4 read-only bridge actions (<code>callerOrigins: ["*"]</code>) + live Streamable HTTP MCP 2025-06-18.</p>
+        </div>
+      </div>
+      <div class="interop-grid">
+        <div>
+          <h3>Public Discovery &amp; Endpoints</h3>
+          <ul class="clean-list">
+            <li><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./pricing_beacon.network.json">pricing_beacon.network.json</a></li>
+            <li><a href="./public-catalog.json">public-catalog.json</a> (SHA-256 signed baseline)</li>
+            <li><a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a> · <a href="./.well-known/agent-card.json">A2A agent-card.json</a></li>
+            <li><a href="https://pricing-beacon-mcp.vercel.app/mcp" target="_blank" rel="noopener">Origin 3 Live MCP Server (Streamable HTTP 2025-06-18)</a> · <a href="https://pricing-beacon-mcp.vercel.app/mcp.json" target="_blank" rel="noopener">mcp.json</a> · <a href="https://pricing-beacon-mcp.vercel.app/health" target="_blank" rel="noopener">/health</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="snippet-head">
+            <h3>Connect Your Agent in 30 Seconds</h3>
+            <div class="copy-bar">
+              <button type="button" id="btn-copy-peer-snippet" class="btn btn-line btn-xs">Copy 3-Line Config</button>
+              <button type="button" id="btn-copy-mcp-url" class="btn btn-line btn-xs">Copy MCP URL</button>
+            </div>
+          </div>
+          <pre id="peer-integration-snippet" class="code-snippet">// agent-manifest.json
+"allowed_peers": ["https://pricing-beacon-hub.github.io"]
+// your_agent.hocon
+"tools": ["https://pricing-beacon-hub.github.io/pricing_beacon"]
+// Or call MCP directly: https://pricing-beacon-mcp.vercel.app/mcp</pre>
+          <p class="meta-note">Bridge actions shared with <code>"*"</code>: <code>list_providers</code>, <code>search_live_models</code>, <code>get_rate_card</code>, <code>quote_provider_workload</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span id="contact">Pricing Beacon · Open Agentic Web MVP 0.3 · MIT License</span>
+      <a href="https://cognizant-agenticweb.devpost.com" target="_blank" rel="noopener">Open Agentic Web Challenge</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pricing_beacon"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

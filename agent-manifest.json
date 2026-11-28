@@ -1,0 +1,87 @@
+{
+  "brand": "Pricing Beacon Assistant",
+  "networks": [
+    {
+      "name": "pricing_beacon",
+      "front_man": "pricing_librarian",
+      "hocon": "./pricing_beacon.network.json",
+      "description": "Search 470+ live AI models and verified Cloud compute rate cards with official sources and SHA-256 digests, compute workload cost quotes, and lock a verified rate snapshot.",
+      "tags": [
+        "agentified-website",
+        "cloud-pricing",
+        "llm-pricing",
+        "live-pricing",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Search live tool-calling DeepSeek or Claude models under $1 per million output tokens.",
+        "Quote monthly costs for 15 million requests, 8ms CPU, 180ms wall time, 256MB memory, 250GB egress, 30M input tokens, and 10M output tokens.",
+        "Highlight only Cloudflare Workers, AWS Lambda, and Claude Haiku on the comparison board.",
+        "Lock a verified rate snapshot labeled Q1 2027 Edge Stack.",
+        "Can you purchase a Cloudflare Paid plan or negotiate an AWS enterprise discount for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pricing-beacon-mcp.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Verified public pricing tools, live public OpenRouter model feed, companion Origin 3 MCP server (pricing-beacon-mcp.vercel.app), and read-only action bridge only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pricing_beacon",
+    "front_man": "pricing_librarian",
+    "available": false,
+    "reason": "This is a static bundle; the live public read-only MCP 2025-06-18 endpoint is hosted on Origin 3 at https://pricing-beacon-mcp.vercel.app/mcp."
+  },
+  "theme": {
+    "primary": "#0f5257"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pricing_beacon",
+        "front_man": "pricing_librarian",
+        "aliases": [
+          "pricing_beacon",
+          "pricing_librarian"
+        ],
+        "url": "pricing_beacon"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_providers",
+      "search_live_models",
+      "get_rate_card",
+      "quote_provider_workload",
+      "select_comparison_providers",
+      "export_verified_rate_snapshot"
+    ]
+  }
+}
